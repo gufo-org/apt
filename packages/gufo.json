@@ -111,6 +111,14 @@
       "size": 19182056,
       "sha256": "4e5bb35cca61491dba2a952d3a41945b51c1af41f7ca0e7530fb011ea0ed03ce",
       "control": "Package: gufo\nVersion: 0.38.1-1\nArchitecture: amd64\nMaintainer: Gufo Maintainers <maintainers@gufo.dev>\nSection: utils\nPriority: optional\nHomepage: https://github.com/gufo-org/gufo\nDepends: amdrocm-blas-host10.1 (>= 10.1.0~pre3), amdrocm-runtime10.1 (>= 10.1.0~pre3), libc6 (>= 2.39), libcurl4t64 (>= 7.66.0), libgcc-s1 (>= 4.2), libgomp1 (>= 4.9), libicu76 (>= 76.1-1~), libopus0 (>= 1.1), libssl3t64 (>= 3.0.0), libstdc++6 (>= 14), libuuid1 (>= 2.16), libwebp7 (>= 1.5.0), amdrocm-runtime10.1 (>= 10.1.0-3), amdrocm-blas10.1-gfx1151 (>= 10.1.0-3), ffmpeg\nInstalled-Size: 84500\nDescription: Strix Halo inference engine\n Local inference for AMD Strix Halo (gfx1151).\n Includes the executable, runtime data and licenses. No service is started."
+    },
+    {
+      "suite": "trixie",
+      "component": "main",
+      "filename": "pool/gufo/v0.40.0/gufo_0.40.0-1_amd64.deb",
+      "size": 24460852,
+      "sha256": "2f1928e8a1fa756d02ed1800b2064075c47c37a104642985defd635e4bcd5641",
+      "control": "Package: gufo\nVersion: 0.40.0-1\nArchitecture: amd64\nMaintainer: Gufo Maintainers <maintainers@gufo.dev>\nSection: utils\nPriority: optional\nHomepage: https://github.com/gufo-org/gufo\nDepends: amdrocm-blas-host10.1 (>= 10.1.0~pre3), amdrocm-runtime10.1 (>= 10.1.0~pre3), libc6 (>= 2.39), libgcc-s1 (>= 4.3), libgomp1 (>= 4.9), libicu76 (>= 76.1-1~), libopus0 (>= 1.1), libstdc++6 (>= 14), libuuid1 (>= 2.16), libwebp7 (>= 1.5.0), amdrocm-runtime10.1 (>= 10.1.0-3), amdrocm-blas10.1-gfx1151 (>= 10.1.0-3), ffmpeg\nInstalled-Size: 113656\nDescription: Strix Halo inference engine\n Local inference for AMD Strix Halo (gfx1151).\n Includes the executable, runtime data and licenses. No service is started."
     }
   ]
 }
