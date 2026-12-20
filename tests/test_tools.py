@@ -42,6 +42,16 @@ class AptlibTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             aptlib.release_url("pool/gufo/v1/extra/a.deb")
 
+    def test_version_compare_follows_dpkg(self):
+        cases = [("0.44.0-1", "0.100.0-1", -1), ("1.9.0-1", "1.10.0-1", -1),
+                 ("1.2.3-1", "1.2.3-1deb14", -1), ("1.0~rc1-1", "1.0-1", -1),
+                 ("1:0.1-1", "2.0-1", 1), ("2026.11.23", "2026.11.23", 0),
+                 ("1.0-1", "1.0-1+b1", -1), ("1.0a", "1.0+", -1)]
+        for a, b, want in cases:
+            with self.subTest(a=a, b=b):
+                self.assertEqual(aptlib.version_compare(a, b), want)
+                self.assertEqual(aptlib.version_compare(b, a), -want)
+
     def test_parse_paragraph_keeps_continuations(self):
         fields = aptlib.parse_paragraph("Package: a\nDescription: s\n line one\n .\n line two")
         self.assertEqual(fields["Description"], "s\n line one\n .\n line two")

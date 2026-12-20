@@ -28,19 +28,23 @@ plan=$(python3 - "$here/packages" <<'PY2'
 import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(sys.argv[1]), "tools"))
 import aptlib
+from functools import cmp_to_key
 suites = {}
 for name in sorted(os.listdir(sys.argv[1])):
     for e in json.load(open(os.path.join(sys.argv[1], name)))["entries"]:
         f = aptlib.parse_paragraph(e["control"])
-        newest, oldest = suites.setdefault(e["suite"], ({}, {}))
-        newest[f["Package"]] = f["Version"]
-        oldest.setdefault(f["Package"], f["Version"])
-for suite, (newest, oldest) in sorted(suites.items()):
+        suites.setdefault(e["suite"], {}).setdefault(f["Package"], []).append(f["Version"])
+for suite, packages in sorted(suites.items()):
+    # By Debian version, not manifest order: 0.100.0 sorts before 0.44.0 as text.
+    ordered = {p: sorted(v, key=cmp_to_key(aptlib.version_compare)) for p, v in packages.items()}
+    newest = {p: v[-1] for p, v in ordered.items()}
+    oldest = {p: v[0] for p, v in ordered.items()}
     print(suite,
           ",".join(f"{p}={v}" for p, v in sorted(newest.items())),
           ",".join(f"{p}={v}" for p, v in sorted(oldest.items()) if p == "gufo") or "-")
 PY2
 )
+[[ -n $plan ]] || { echo "no packages in $here/packages" >&2; exit 1; }
 
 # Each suite installs in a container of that Debian release. The keyring
 # package's source names trixie; other suites edit it, as the README says.
@@ -64,7 +68,9 @@ while read -r suite newest oldest; do
         [[ $candidate == "${spec#*=}" ]] || { echo "$SUITE: candidate $candidate, want $spec" >&2; exit 1; }
       done
       if [[ " $NEWEST " == *" gufo-archive-keyring="* ]]; then
-        apt-get install -y -qq --reinstall -o Dpkg::Options::=--force-confold gufo-archive-keyring
+        # No conffile option: a prompt about the edited source fails the test.
+        apt-get install -y -qq --reinstall gufo-archive-keyring </dev/null
+        grep -qx "Suites: $SUITE" "$src" || { echo "$SUITE: reinstall replaced the source" >&2; exit 1; }
       fi
       cd /tmp
       for spec in $NEWEST $OLDEST; do

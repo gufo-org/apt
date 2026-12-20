@@ -135,6 +135,10 @@ must reach clients before the old expiry. Renew about three months early:
    for every suite, then open a pull request. Merging it deploys the new keyring package.
 5. Remove the temporary keyring: `rm -rf "$GNUPGHOME"`.
 
+Keep the source file's text unchanged in a renewal: forky clients have edited
+its `Suites:` line, and dpkg asks about an edited conffile whose packaged text
+changes.
+
 Clients that upgrade before the old expiry continue without intervention.
 Others must reinstall the keyring package as shown in [Install](#install).
 
