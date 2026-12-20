@@ -1,8 +1,18 @@
 # Gufo APT repository
 
 Signed APT repository for packages built in `gufo-org`, served at
-<https://apt.gufo.blog>. It currently provides `gufo` for Debian 13 (trixie),
-amd64, AMD Strix Halo (gfx1151).
+<https://apt.gufo.blog>. It provides `gufo` and `gufo-extension-sdk` for amd64,
+AMD Strix Halo (gfx1151) and Strix Point (gfx1150), in one suite per Debian
+release:
+
+| Suite | Debian | Package revision |
+| :--- | :--- | :--- |
+| `trixie` | 13 | `-1` |
+| `forky` | 14 (testing) | `-1deb14` |
+
+Each suite's packages are built on that release, so use the suite of the
+installed system. `gufo extension install` builds modules with the toolchain
+Gufo was built with, which only matches on that release.
 
 ## Install
 
@@ -19,6 +29,20 @@ sudo apt update
 sudo apt install gufo
 ```
 
+On Debian 14 (forky), point the source at the forky suite before
+`apt update`:
+
+```sh
+sudo sed -i 's/^Suites: .*/Suites: forky/' /etc/apt/sources.list.d/gufo.sources
+```
+
+To build extensions with `gufo extension install`, also install the toolchain
+Gufo was built with:
+
+```sh
+sudo apt install gufo-extension-sdk
+```
+
 `apt upgrade` installs new Gufo releases and renewed signing keys. Install a
 specific version with `sudo apt install gufo=0.36.0-1`.
 
@@ -32,7 +56,8 @@ The signing key's fingerprint is
 `077A EBA3 DFCF 360A 72EA  2D49 FD8D F2D4 80A2 9245`
 (`Gufo APT Repository <apt@gufo.blog>`). To configure the source by hand
 instead, download <https://apt.gufo.blog/gufo-archive-keyring.asc> to
-`/etc/apt/keyrings/`, check its fingerprint, and add:
+`/etc/apt/keyrings/`, check its fingerprint, and add (with `Suites: forky` on
+Debian 14):
 
 ```
 Types: deb
@@ -81,9 +106,11 @@ a clean Debian container, and deploys Pages. Retrying an identical package is
 a no-op; publishing different content for an existing version fails. Runs are
 serialized.
 
-Other repositories in `gufo-org` can publish here the same way. Add a suite
-named after its Debian codename (for example `forky`) when a package targets
-another Debian release.
+Other repositories in `gufo-org` can publish here the same way. A suite is
+named after its Debian codename; a dispatch with a new codename creates it.
+Add the current keyring package to a new suite too
+(`tools/add-package --keyring ... --suite <codename>`), so its clients receive
+key renewals.
 
 ## Signing key
 
@@ -104,9 +131,13 @@ must reach clients before the old expiry. Renew about three months early:
    `gpg --armor --export-secret-subkeys '6A0F2CEDAFFE4833A9D37E8441237F3C1785BA21!' | gh secret set APT_SIGNING_KEY -R gufo-org/apt`.
 4. Export the public key to `keys/gufo-archive-keyring.asc`, run
    `tools/build-keyring YYYY.MM.DD` and
-   `tools/add-package --keyring static/keyring/gufo-archive-keyring_YYYY.MM.DD_all.deb`,
-   then open a pull request. Merging it deploys the new keyring package.
+   `tools/add-package --keyring static/keyring/gufo-archive-keyring_YYYY.MM.DD_all.deb --suite <suite>`
+   for every suite, then open a pull request. Merging it deploys the new keyring package.
 5. Remove the temporary keyring: `rm -rf "$GNUPGHOME"`.
+
+Keep the source file's text unchanged in a renewal: forky clients have edited
+its `Suites:` line, and dpkg asks about an edited conffile whose packaged text
+changes.
 
 Clients that upgrade before the old expiry continue without intervention.
 Others must reinstall the keyring package as shown in [Install](#install).

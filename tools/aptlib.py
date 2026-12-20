@@ -111,6 +111,49 @@ def parse_paragraph(text):
     return fields
 
 
+def _order(c):
+    if c == "~":
+        return -1
+    if c.isdigit():
+        return 0
+    if c.isalpha():
+        return ord(c)
+    return ord(c) + 256
+
+
+def _compare_part(a, b):
+    """Compare one upstream version or revision with dpkg's algorithm."""
+    while a or b:
+        prefix_a = re.match(r"[^0-9]*", a).group()
+        prefix_b = re.match(r"[^0-9]*", b).group()
+        for i in range(max(len(prefix_a), len(prefix_b))):
+            ca = _order(prefix_a[i]) if i < len(prefix_a) else 0
+            cb = _order(prefix_b[i]) if i < len(prefix_b) else 0
+            if ca != cb:
+                return -1 if ca < cb else 1
+        a, b = a[len(prefix_a):], b[len(prefix_b):]
+        digits_a = re.match(r"[0-9]*", a).group()
+        digits_b = re.match(r"[0-9]*", b).group()
+        na, nb = int(digits_a or 0), int(digits_b or 0)
+        if na != nb:
+            return -1 if na < nb else 1
+        a, b = a[len(digits_a):], b[len(digits_b):]
+    return 0
+
+
+def version_compare(a, b):
+    """Compare two Debian versions like `dpkg --compare-versions`: -1, 0 or 1."""
+    def split(version):
+        epoch, _, rest = version.rpartition(":") if ":" in version else ("0", "", version)
+        upstream, _, revision = rest.rpartition("-") if "-" in rest else (rest, "", "")
+        return int(epoch or 0), upstream, revision
+    ea, ua, ra = split(a)
+    eb, ub, rb = split(b)
+    if ea != eb:
+        return -1 if ea < eb else 1
+    return _compare_part(ua, ub) or _compare_part(ra, rb)
+
+
 def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
