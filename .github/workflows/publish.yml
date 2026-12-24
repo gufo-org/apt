@@ -59,10 +59,12 @@ jobs:
             exit 0
           fi
           tools/add-package --url "$URL" --sha256 "$SHA256" --suite "$SUITE"
-          if git diff --quiet; then exit 0; fi
+          # Staged first: a package's first version adds a new manifest file,
+          # which plain "git diff" doesn't report.
+          git add packages
+          if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add packages
           git commit -m "Add $(basename "$URL")"
           git push origin HEAD:main
 
