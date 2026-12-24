@@ -1,6 +1,14 @@
 {
   "entries": [
     {
+      "suite": "forky",
+      "component": "main",
+      "filename": "pool/gufo/v0.45.0/gufo-extension-sdk_0.45.0-1deb14_amd64.deb",
+      "size": 480216,
+      "sha256": "e3ec7ac5725a3a1d340863bcd101127a93325fc023dabc262546f3a3cad1156c",
+      "control": "Package: gufo-extension-sdk\nVersion: 0.45.0-1deb14\nArchitecture: amd64\nMaintainer: Gufo Maintainers <maintainers@gufo.dev>\nSection: devel\nPriority: optional\nHomepage: https://github.com/gufo-org/gufo\nDepends: gufo (= 0.45.0-1deb14), git, amdrocm-base10.1 (>= 10.1.0-3), amdrocm-blas-dev10.1 (>= 10.1.0-3), amdrocm-hipblas-common-dev10.1 (>= 10.1.0-3), amdrocm-llvm10.1 (>= 10.1.0-3), amdrocm-runtime-dev10.1 (>= 10.1.0-3), amdrocm-runtime10.1 (>= 10.1.0-3), cmake (>= 4.4.5-1), g++-16 (>= 16.2.0-9), g++-16 (<< 16.2.1~), gcc-16 (>= 16.2.0-9), gcc-16 (<< 16.2.1~), libc6-dev (>= 2.44-6), libgcc-16-dev (>= 16.2.0-9), libgcc-16-dev (<< 16.2.1~), libicu-dev (>= 78.3-2), ninja-build (>= 1.13.2-1)\nInstalled-Size: 9608\nDescription: toolchain for building Gufo extensions\n Installs the compilers, ROCm development files and header-only ROCm\n libraries that this gufo package was built with, so that\n `gufo extension install` can build extension modules."
+    },
+    {
       "suite": "trixie",
       "component": "main",
       "filename": "pool/gufo/v0.45.0/gufo-extension-sdk_0.45.0-1_amd64.deb",
