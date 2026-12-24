@@ -1,6 +1,14 @@
 {
   "entries": [
     {
+      "suite": "forky",
+      "component": "main",
+      "filename": "pool/gufo/v0.45.0/gufo_0.45.0-1deb14_amd64.deb",
+      "size": 37845948,
+      "sha256": "d98c82c95360354f0df4f333cfb608a8b2381cb6bffee39d11a03ba67153bd52",
+      "control": "Package: gufo\nVersion: 0.45.0-1deb14\nArchitecture: amd64\nMaintainer: Gufo Maintainers <maintainers@gufo.dev>\nSection: utils\nPriority: optional\nHomepage: https://github.com/gufo-org/gufo\nDepends: amdrocm-blas-host10.1 (>= 10.1.0~pre3), amdrocm-runtime10.1 (>= 10.1.0~pre3), libc6 (>= 2.44), libgcc-s1 (>= 13), libgomp1 (>= 4.9), libicu78 (>= 78.1-1~), libopus0 (>= 1.1), libstdc++6 (>= 16.2), libuuid1 (>= 2.16), libwebp7 (>= 1.6.0), amdrocm-runtime10.1 (>= 10.1.0-3), amdrocm-blas10.1-gfx1150 (>= 10.1.0-3), amdrocm-blas10.1-gfx1151 (>= 10.1.0-3), ffmpeg\nInstalled-Size: 96672\nDescription: RDNA 3.5 inference engine\n Local inference for AMD Strix Halo (gfx1151) and Strix Point (gfx1150).\n Includes the executable, runtime data and licenses. No service is started."
+    },
+    {
       "suite": "trixie",
       "component": "main",
       "filename": "pool/gufo/v0.27.0/gufo_0.27.0-1_amd64.deb",
